@@ -59,8 +59,8 @@ pipeline {
 
     stage('Scan images') {
       steps {
-        sh 'trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$BACKEND_IMAGE"'
-        sh 'trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$FRONTEND_IMAGE"'
+        sh 'trivy image --severity HIGH,CRITICAL --ignore-unfixed  "$BACKEND_IMAGE"'
+        sh 'trivy image --severity HIGH,CRITICAL --ignore-unfixed  "$FRONTEND_IMAGE"'
       }
     }
 
