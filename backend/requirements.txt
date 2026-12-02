@@ -1,0 +1,6 @@
+# After your first successful build, pin exact versions (pip freeze)
+fastapi>=0.115
+uvicorn>=0.30
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+boto3>=1.35

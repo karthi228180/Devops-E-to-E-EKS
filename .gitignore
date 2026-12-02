@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate*
+*.tfvars
+!*.tfvars.example
+.env
+node_modules/
+dist/
+build/
+.kubeconfig
+__pycache__/
