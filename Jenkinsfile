@@ -75,6 +75,7 @@ pipeline {
     stage('Deploy to EKS') {
       steps {
         sh 'aws eks update-kubeconfig --region "$AWS_REGION" --name "$CLUSTER"'
+        sh 'kubectl create namespace app --dry-run=client -o yaml | kubectl apply -f -'
         sh 'sed -e "s|BACKEND_IMAGE|$BACKEND_IMAGE|" -e "s|FRONTEND_IMAGE|$FRONTEND_IMAGE|" k8s/app.yaml | kubectl apply -f -'
         script {
           try {
